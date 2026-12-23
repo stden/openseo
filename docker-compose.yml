@@ -29,7 +29,7 @@ x-build: &build
 
 services:
   postgres:
-    image: postgres:17
+    image: postgres:19
     restart: unless-stopped
     environment:
       POSTGRES_USER: openseo
@@ -39,7 +39,7 @@ services:
     ports:
       - "127.0.0.1:5433:5432"
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      - pgdata_19:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U openseo -d openseo"]
       interval: 30s
@@ -119,6 +119,6 @@ services:
       - caddy-config:/config
 
 volumes:
-  pgdata:
+  pgdata_19:
   caddy-data:
   caddy-config:
