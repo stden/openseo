@@ -72,7 +72,12 @@ export async function startWorker(log: FastifyBaseLogger) {
   const b = getBoss();
   for (const [name, entry] of Object.entries(handlers)) {
     if (!entry) continue;
-    await b.work(name, { localConcurrency: entry.concurrency }, async (jobs) => {
+    const pollingIntervalSeconds =
+      name === "scheduler.tick" || name === "maintenance.cleanup" ? 30 : 10;
+    await b.work(
+      name,
+      { localConcurrency: entry.concurrency, pollingIntervalSeconds },
+      async (jobs) => {
       for (const job of jobs) {
         try {
           await (entry.handler as Handler<never>)(job.data as never, log);
